@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="A browser-based Windows 11 desktop simulator.">
+  <title>Windows 11 Simulator</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="desktop" class="desktop" aria-label="Simulated desktop">
+    <div class="desktop-icons" id="desktopIcons">
+      <button class="desktop-icon" data-open="explorer"><span class="desk-glyph">📁</span><span>This PC</span></button>
+      <button class="desktop-icon" data-open="browser"><span class="desk-glyph">🌐</span><span>Browser</span></button>
+      <button class="desktop-icon" data-open="notepad"><span class="desk-glyph">📝</span><span>Notepad</span></button>
+      <button class="desktop-icon" data-open="recycle"><span class="desk-glyph">🗑️</span><span>Recycle Bin</span></button>
+    </div>
+    <section id="windowLayer" class="window-layer" aria-live="polite"></section>
+    <div id="startMenu" class="start-menu glass hidden">
+      <div class="start-search"><span>⌕</span><input id="startSearch" placeholder="Search for apps, settings, and documents" autocomplete="off"></div>
+      <div class="start-heading"><strong>Pinned</strong><button id="allAppsBtn" class="quiet-btn">All apps　›</button></div>
+      <div id="pinnedApps" class="pinned-grid"></div>
+      <div class="start-heading recommended-heading"><strong>Recommended</strong><span class="muted">Recently opened</span></div>
+      <div class="recommended-row"><span>📝</span><span><b>Welcome.txt</b><small>Just now · Notepad</small></span></div>
+      <div class="start-footer"><span>👤 Local User</span><button id="powerBtn" title="Power options">⏻</button></div>
+    </div>
+    <div id="searchPanel" class="search-panel glass hidden"><input id="quickSearch" placeholder="Type to search"><div id="searchResults"></div></div>
+    <div id="quickPanel" class="quick-panel glass hidden">
+      <div class="quick-toggles">
+        <button class="toggle active" data-toggle="wifi">◉<small>Wi-Fi</small></button>
+        <button class="toggle active" data-toggle="bluetooth">ᛒ<small>Bluetooth</small></button>
+        <button class="toggle active" data-toggle="airplane">✈<small>Airplane mode</small></button>
+        <button class="toggle" data-toggle="battery">▰<small>Battery saver</small></button>
+      </div>
+      <div class="brightness"><span>☼</span><input type="range" min="40" max="100" value="100" id="brightnessRange"></div>
+      <div class="quick-bottom"><span>🔋 100%</span><button id="quickSettings">All settings</button></div>
+    </div>
+    <div id="calendarPanel" class="calendar-panel glass hidden">
+      <div id="calendarTime" class="calendar-time"></div><div id="calendarDate" class="calendar-date"></div><div id="calendarGrid" class="calendar-grid"></div>
+    </div>
+    <div class="taskbar">
+      <div class="taskbar-center">
+        <button class="task-icon start-button" id="startBtn" title="Start">⊞</button>
+        <button class="task-icon" id="taskSearchBtn" title="Search">⌕</button>
+        <button class="task-icon" data-open="widgets" title="Widgets">▤</button>
+        <button class="task-icon" data-open="explorer" title="File Explorer">📁</button>
+        <button class="task-icon" data-open="browser" title="Browser">🌐</button>
+        <button class="task-icon" data-open="settings" title="Settings">⚙️</button>
+        <div id="taskRunning" class="task-running"></div>
+      </div>
+      <div class="system-tray"><button id="trayBtn" title="Quick settings">⌃　◉　🔊　▰</button><button id="clockBtn"><span id="clock"></span><small id="dateSmall"></small></button></div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <div id="contextMenu" class="context-menu glass hidden">
+      <button data-context="refresh">⟳　Refresh</button><button data-context="newfolder">📁　New folder</button><button data-context="personalize">🎨　Personalize</button><button data-context="display">▣　Display settings</button>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
