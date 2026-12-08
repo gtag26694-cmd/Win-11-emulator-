@@ -1,34 +1,44 @@
 # Windows 11 Simulator
 
-A browser-based desktop simulation inspired by Windows 11. This project runs as a website and does **not** install, boot, or emulate the actual Windows operating system.
+A browser-based desktop simulation inspired by Windows 11. It is a standalone website, **not** the actual Windows operating system or a virtual machine.
 
-## Features
+## Included features
 
-- Desktop with shortcuts and a centered taskbar
-- Start menu with pinned apps and app search
-- Draggable, minimizable, maximizable, and closable app windows
-- File Explorer with simulated folders
-- Notepad with local browser saving
-- Calculator
-- Settings with accent colors and wallpaper toggle
-- Browser window for web searches and websites (some sites block embedding)
-- Simulated Terminal commands
-- Quick settings, brightness control, clock, and calendar
-- Desktop right-click menu
+### Desktop experience
+- Desktop shortcuts, centered taskbar, Start menu, app search and system tray
+- Draggable, resizable, minimizable, maximizable and closable app windows
+- Desktop right-click menu, quick settings, brightness control, clock and calendar
+- Local preferences for accent color and wallpaper
+
+### Built-in apps
+- **File Explorer:** simulated folders, create folders, browse locations and open text files
+- **Notepad:** multiple named notes, autosave, and download as a text file
+- **Calculator:** arithmetic, percentages, square root, square and reciprocal
+- **Browser:** search/address bar and embedded web pages where sites permit
+- **Terminal:** simulated commands such as help, date, time, apps, dir and systeminfo
+- **Paint:** draw with adjustable brush/color and export PNG
+- **Photos:** preview a locally selected image
+- **Media Player:** play a locally selected audio file
+- **Task Manager:** view and close simulator app windows
+- **Calendar, Clock/Stopwatch, Widgets, App Library and About
 
 ## Run it
 
-Open `index.html` in a modern browser, or enable GitHub Pages for this repository and visit the published site.
+Open index.html in a modern browser, or enable GitHub Pages:
+1. Open the repository Settings.
+2. Choose Pages.
+3. Under Build and deployment, choose Deploy from a branch.
+4. Select branch main and folder / (root), then save.
 
-## Important
+## Important limitations
 
-This is a front-end simulation. It cannot run Windows executables, install Windows software, access system files, or replace a virtual machine. Notes are stored in the current browser's local storage.
+This project is a front-end simulation. It cannot boot or install Windows, run EXE files, install Windows applications, access operating-system files, or provide real Windows services. The browser app can only work with files the user explicitly selects. Embedded websites may refuse to load in an iframe. Notes, preferences and virtual folders are stored in the current browser's local storage.
 
-## Project files
+## Files
 
-- `index.html` — desktop structure
-- `style.css` — visual design and responsive layout
-- `app.js` — window manager and simulator apps
+- index.html — desktop and taskbar structure
+- style.css — visual design and responsive layout
+- app.js — desktop window manager and built-in apps
 
 ## License
 
