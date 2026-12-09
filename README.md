@@ -58,7 +58,6 @@ This project is a front-end simulation. It cannot boot or install Windows, run E
 
 MIT
 
-||cradit to me||
 
 ### Version 3.5 — iPhone and embedded-browser refinements
 - Tuned the phone taskbar so its app strip and system tray have separate, predictable space on narrow screens.
@@ -75,3 +74,5 @@ MIT
 - Plain-text searches use Google's iframe-oriented search parameter where supported.
 - The external-arrow control is explicitly labeled as an option to leave the emulator; it is not used automatically.
 - Some sites deliberately block iframes or require browser features that sandboxing restricts. Those sites cannot be forced to work inside a browser-only simulator; use the external control only when needed.
+
+- ### credits: me (so far)
