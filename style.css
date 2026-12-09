@@ -256,3 +256,35 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
     caret-color: #2563eb;
   }
 }
+
+
+/* Version 3.5 — iPhone / embedded-webview layout and input reliability */
+@media(max-width:620px){
+  .taskbar{box-sizing:border-box;justify-content:space-between;gap:4px}
+  .taskbar-center{position:static;transform:none;flex:1 1 auto;min-width:0;max-width:none;overflow-x:auto}
+  .system-tray{position:static;right:auto;flex:0 0 106px;width:106px;max-width:106px;justify-content:flex-end;gap:2px}
+  .system-tray #trayBtn{flex:0 0 34px;width:34px}
+  #clockBtn{flex:0 0 68px;width:68px;min-width:0}
+  .start-menu{left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;max-width:none;height:min(72dvh,calc(100dvh - 150px));max-height:calc(100dvh - 150px);transform:none;overflow:auto;overscroll-behavior:contain}
+  .start-search input,.search-panel input{font-size:16px!important;min-height:42px}
+  .search-panel{left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;max-width:none;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain}
+  .win-body.browser-body{display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+  .browser-toolbar{flex:0 0 auto;min-width:0}
+  .browser-toolbar form{min-width:0;flex:1 0 100%;width:100%;display:flex}
+  .browser-toolbar form input{box-sizing:border-box;display:block;flex:1 1 auto;width:1%;min-width:0;min-height:44px;font-size:16px!important;line-height:normal;padding:10px 12px;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+  .browser-toolbar form button{flex:0 0 44px;min-width:44px;min-height:44px}
+  .browser-view{flex:1 1 auto;width:100%;height:auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+  .browser-start{box-sizing:border-box;min-height:100%;justify-content:flex-start;padding:clamp(30px,10dvh,80px) 14px 20px}
+  .browser-start form{width:100%;max-width:480px}
+  .browser-start input{box-sizing:border-box;width:100%;min-height:46px;font-size:16px!important;line-height:normal;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;touch-action:manipulation}
+  .win-body:has(.explorer-layout){display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+  .win-body:has(.explorer-layout)>.toolbar{flex:0 0 auto}
+  .explorer-layout{flex:1 1 auto;min-height:0;height:auto;overflow:hidden}
+  .file-area{flex:1 1 auto;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+  .sidebar{max-width:100%;box-sizing:border-box}
+}
+@media(max-width:380px){
+  .system-tray{flex-basis:96px;width:96px;max-width:96px}
+  #clockBtn{flex-basis:60px;width:60px}
+  .system-tray #trayBtn{flex-basis:30px;width:30px}
+}
