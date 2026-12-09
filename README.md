@@ -80,3 +80,11 @@ MIT
 - Added custom image wallpaper selection (images up to 1.8 MB), saved locally in the browser.
 - Added dark/light taskbar theme, centered/left taskbar alignment and a glass-effects toggle.
 - Personalization choices persist when the simulator is reopened in the same browser.
+
+
+## Version 3.4 — Phone-friendly layout
+- Added a compact, horizontally scrollable mobile taskbar with room for the system tray.
+- Made app windows fill the phone screen while respecting device safe areas.
+- Reworked Settings and System Center navigation into touch-friendly horizontal tabs.
+- Improved the browser toolbar, address field sizing, File Explorer navigation, Start menu, and quick panels for narrow screens.
+- Added larger touch targets and iOS safe-area support. This remains a browser-based simulator, not a native Windows environment.
