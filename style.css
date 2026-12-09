@@ -150,3 +150,88 @@ body.sim-light .toast{background:#f8fafc;color:#172033;border:1px solid #cbd5e1}
 body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 body.large-text{font-size:115%}
 body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
+
+
+/* Version 3.4 — phone-first touch layout */
+@media(max-width:620px){
+  html,body{width:100%;height:100%;height:100dvh;overscroll-behavior:none}
+  body{overflow:hidden;-webkit-text-size-adjust:100%;touch-action:pan-y}
+  button,input,select,textarea{font:inherit}
+  button{touch-action:manipulation}
+  .desktop{height:100dvh;min-height:0;padding-bottom:env(safe-area-inset-bottom)}
+  .desktop-icons{top:calc(10px + env(safe-area-inset-top));left:8px;gap:4px;grid-auto-flow:column;grid-template-rows:repeat(2,auto)}
+  .desktop-icon{width:68px;min-height:66px;font-size:11px}
+  .desk-glyph{font-size:24px}
+  .taskbar{height:calc(58px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);justify-content:flex-start}
+  .taskbar-center{height:54px;max-width:calc(100% - 118px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:1px;padding:0 2px}
+  .taskbar-center::-webkit-scrollbar{display:none}
+  .task-icon{width:39px;height:42px;flex:0 0 39px;font-size:19px}
+  .task-running{display:none}
+  .system-tray{right:3px;gap:1px;max-width:116px}
+  .system-tray #trayBtn{max-width:43px;overflow:hidden;white-space:nowrap;padding:8px 3px;font-size:10px}
+  #clockBtn{font-size:10px!important;line-height:13px!important;padding:5px 3px!important}
+  #clockBtn small{font-size:9px!important}
+  .window-layer{inset:0 0 calc(58px + env(safe-area-inset-bottom))}
+  .win,.win.maximized,.sim-system-win{left:5px!important;top:5px!important;transform:none!important;width:calc(100vw - 10px)!important;height:calc(100% - 10px)!important;min-width:0!important;min-height:0!important;max-width:none;border-radius:12px;resize:none}
+  .titlebar{height:46px;flex-basis:46px;padding-left:12px;cursor:default}
+  .win-title{font-size:13px}
+  .win-controls button{width:42px;min-width:42px;min-height:44px}
+  .win-body{padding:12px;min-height:0}
+  .win-body.no-pad{padding:0}
+  .toolbar{flex-wrap:wrap;gap:6px;padding:8px}
+  .toolbar button,.app-button,.sim-action{min-height:38px;padding:8px 11px}
+  .browser-toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:7px}
+  .browser-toolbar>button{min-width:38px;min-height:38px;flex:0 0 38px}
+  .browser-toolbar form{order:2;flex:1 0 100%;width:100%;min-height:42px}
+  .browser-toolbar form input,.browser-start input{font-size:16px;min-height:42px}
+  .browser-toolbar form button{min-width:42px;min-height:42px}
+  .browser-view{height:calc(100% - 94px);min-height:0}
+  .browser-frame{min-height:100%;height:100%}
+  .browser-start{margin:0;min-height:100%;padding:20px 14px}
+  .browser-start h1{font-size:23px}
+  .settings-layout{display:flex;flex-direction:column;gap:10px}
+  .settings-nav{width:100%;display:flex;flex:0 0 auto;overflow-x:auto;gap:5px;padding-bottom:5px;scrollbar-width:thin}
+  .settings-nav button{width:auto;flex:0 0 auto;white-space:nowrap;min-height:40px;padding:9px 12px}
+  .settings-content{min-height:0;overflow:auto}
+  .settings-content h2{font-size:21px}
+  .setting-card{padding:12px}
+  .swatches{flex-wrap:wrap}
+  .explorer-layout{flex-direction:column;height:100%;min-height:0}
+  .sidebar{width:100%;height:auto;flex:0 0 auto;display:flex;overflow-x:auto;gap:4px;padding:6px;border-right:0;border-bottom:1px solid #e6eaf0}
+  .side-item{white-space:nowrap;flex:0 0 auto;min-height:36px}
+  .file-area{min-height:0;padding:10px;overflow:auto}
+  .file-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+  .file-item{min-height:76px}
+  .notepad{font-size:16px;min-height:100%;resize:none}
+  .quick-panel,.calendar-panel{position:absolute;right:6px;bottom:calc(64px + env(safe-area-inset-bottom));max-height:70dvh;overflow:auto}
+  .start-menu{bottom:calc(64px + env(safe-area-inset-bottom));height:min(72dvh,620px);padding:16px 14px 0}
+  .start-footer{margin-left:-14px;margin-right:-14px}
+  .pinned-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+  .pin{min-height:68px;font-size:11px}
+  .pin span{font-size:23px}
+  .search-panel{bottom:calc(64px + env(safe-area-inset-bottom));max-height:65dvh;overflow:auto}
+  .sim-system-body{flex-direction:column}
+  .sim-nav{width:100%;flex:0 0 auto;display:flex;gap:4px;overflow-x:auto;white-space:nowrap;padding:6px;border-right:0;border-bottom:1px solid #e1e6ee}
+  .sim-nav button{width:auto;flex:0 0 auto;min-height:40px;padding:8px 11px}
+  .sim-content{min-height:0;padding:12px}
+  .sim-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sim-list-row{gap:8px}
+  .sim-row-actions{flex-direction:row}
+  .sim-inline-form{flex-wrap:wrap}
+  .sim-inline-form input{flex-basis:100%;min-height:42px;font-size:16px}
+  .sim-keyboard{bottom:calc(64px + env(safe-area-inset-bottom))}
+  .paint-wrap{height:calc(100% - 45px);min-height:0}
+  .paint-wrap canvas{touch-action:none}
+  .simple-app{padding:14px}
+  .calc{max-width:100%}
+  .calc-grid button{height:clamp(44px,8dvh,58px);font-size:18px}
+  .toast{bottom:calc(68px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px);text-align:center}
+}
+@media(max-width:380px){
+  .taskbar-center{max-width:calc(100% - 104px)}
+  .task-icon{width:35px;flex-basis:35px}
+  .system-tray{max-width:103px}
+  .system-tray #trayBtn{max-width:32px}
+  .desktop-icon{width:62px}
+  .sim-stat-grid{gap:6px}
+}
