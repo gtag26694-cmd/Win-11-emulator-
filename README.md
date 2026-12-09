@@ -90,3 +90,14 @@ MIT
 - Added a Web search action that loads Google search results inside the Browser window using its iframe-compatible search URL.
 - Direct website addresses continue to load in the embedded viewer where permitted by each website.
 - Some websites deliberately prohibit embedding; those require the external-open option or an alternate in-app integration.
+
+
+## Version 3.9 — Browser compatibility improvements
+
+- Updated the Browser home screen with direct shortcuts for Google, YouTube, and Wikipedia.
+- Web searches open Google results inside the simulator's browser frame.
+- Direct YouTube video, Shorts, and youtu.be links are converted to YouTube's privacy-enhanced embed player when a video ID is recognized.
+- Added a delayed compatibility panel with retry and an option to open the current address in Safari when a page remains blank or blocks embedded display.
+- Improved mobile browser layout and iframe sizing.
+
+**Important limitation:** This remains a browser-hosted simulator. Websites can prevent embedding through their own security policies, and the simulator cannot override those policies or guarantee every site will render inside its window. Use the Safari fallback for sites that disallow embedded browsing.
