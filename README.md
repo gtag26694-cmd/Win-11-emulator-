@@ -58,37 +58,7 @@ This project is a front-end simulation. It cannot boot or install Windows, run E
 
 MIT
 
-
-### Version 3.1 — Browser and window polish
-- Improved the in-simulator browser with address/search navigation, back, forward, refresh, home, open-in-new-tab and a direct-file-address action.
-- Websites that prohibit iframe embedding may not render inside the simulator; open those in a normal Safari tab instead.
-- Added open, close and minimize window transitions, respecting the device's reduced-motion preference.
-- Browser downloads are handled by Safari/iPadOS. A downloaded Windows executable, Mac app or other native binary cannot be launched by this browser simulator.
-- Apps that run inside the simulator must be web apps specifically built for its app environment; arbitrary downloaded code is not executed.
-
-
-### Version 3.2 — Full interface animation pass
-- Added a smoother animated transition from sign-in into the desktop, plus animated startup branding and profile reveal.
-- Added entrance motion for Start, Search, Quick Settings and Calendar panels.
-- Added desktop icon entrance effects, taskbar hover/press feedback, active-app pulse and animated notifications.
-- Added a subtle animated desktop background glow and improved window focus/maximize transitions.
-- Animations respect the device's reduced-motion preference.
-
-
-### Version 3.3 — Personalization
-- Expanded Settings > Personalization with more accent colors and five built-in wallpapers.
-- Added custom image wallpaper selection (images up to 1.8 MB), saved locally in the browser.
-- Added dark/light taskbar theme, centered/left taskbar alignment and a glass-effects toggle.
-- Personalization choices persist when the simulator is reopened in the same browser.
-
-
-## Version 3.4 — Phone-friendly layout
-- Added a compact, horizontally scrollable mobile taskbar with room for the system tray.
-- Made app windows fill the phone screen while respecting device safe areas.
-- Reworked Settings and System Center navigation into touch-friendly horizontal tabs.
-- Improved the browser toolbar, address field sizing, File Explorer navigation, Start menu, and quick panels for narrow screens.
-- Added larger touch targets and iOS safe-area support. This remains a browser-based simulator, not a native Windows environment.
-
+||cradit to me||
 
 ### Version 3.5 — iPhone and embedded-browser refinements
 - Tuned the phone taskbar so its app strip and system tray have separate, predictable space on narrow screens.
