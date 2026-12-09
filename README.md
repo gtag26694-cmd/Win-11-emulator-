@@ -101,3 +101,11 @@ MIT
 - Improved mobile browser layout and iframe sizing.
 
 **Important limitation:** This remains a browser-hosted simulator. Websites can prevent embedding through their own security policies, and the simulator cannot override those policies or guarantee every site will render inside its window. Use the Safari fallback for sites that disallow embedded browsing.
+
+
+## Version 4.1 — first 64-bit guest boot target
+- Changed the x86-64 VM workspace to request the upstream v86_64 Alpine Linux 3.19 profile by default.
+- Added a restart button and separate-tab fallback for the Alpine profile and VM manager.
+- Added a Windows 11 hardware-readiness checklist based on the current emulator platform: x86-64 baseline CPU, SeaBIOS, no TPM 2.0/Secure Boot implementation, up to 4 GiB guest physical memory, and 2D-only graphics.
+- Loading the embedded VM manager does not prove the guest has finished booting. Confirm the Alpine shell appears before treating the guest boot as successful.
+- Windows 11 is not bootable in this configuration. The next platform step requires UEFI firmware, TPM 2.0, Secure Boot support, and substantially more usable memory.
