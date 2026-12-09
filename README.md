@@ -84,3 +84,9 @@ MIT
 - Back, forward, refresh, and Home work across search results, article summaries, and website views.
 - Direct website addresses still open in the embedded viewer when the destination permits iframe embedding.
 - Built-in search covers Wikipedia articles, not the entire web, and does not bypass website embedding restrictions.
+
+
+## Version 3.8 — web search and website navigation
+- Added a Web search action that loads Google search results inside the Browser window using its iframe-compatible search URL.
+- Direct website addresses continue to load in the embedded viewer where permitted by each website.
+- Some websites deliberately prohibit embedding; those require the external-open option or an alternate in-app integration.
