@@ -67,3 +67,11 @@ MIT
 - Changed the Browser address and home search fields to plain text inputs with mobile-friendly keyboard hints, and focus the address field during the native touch gesture.
 - Reflowed File Explorer so its toolbar, horizontal location strip and file list use the available window height.
 - Tested JavaScript syntax before publishing. Device testing is still needed in the ChatGPT in-app browser.
+
+
+### Version 3.6 — keep web navigation inside the emulator
+- The Browser app now loads web pages in a sandboxed frame that prevents pages from navigating the top-level emulator tab away.
+- Links and ordinary navigation stay in the Browser frame when the site supports embedded browsing.
+- Plain-text searches use Google's iframe-oriented search parameter where supported.
+- The external-arrow control is explicitly labeled as an option to leave the emulator; it is not used automatically.
+- Some sites deliberately block iframes or require browser features that sandboxing restricts. Those sites cannot be forced to work inside a browser-only simulator; use the external control only when needed.
