@@ -4,6 +4,15 @@
 
 A browser-based desktop project with an experimental embedded x86-64 virtual machine. The desktop shell provides a Windows-style interface; the x86-64 VM workspace runs a separate virtual PC emulator for supported guest operating systems.
 
+## Device editions
+
+This project has two target editions, maintained from one shared codebase:
+
+- **Desktop Edition** — for Windows, macOS and Linux PCs, including both laptops and desktop computers. Designed for keyboard, mouse and trackpad use.
+- **Mobile Edition** — for phones and tablets, including iPhone, Android and iPad. Uses the responsive touch-friendly layout.
+
+There are no separate device-specific repositories or duplicate builds. The same project is intended to adapt its layout to the available screen size and input method. Device-specific interaction improvements will be added to this shared codebase.
+
 ## Current features
 
 ### Desktop interface
