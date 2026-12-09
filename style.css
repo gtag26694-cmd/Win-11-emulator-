@@ -107,3 +107,30 @@
 .browser-embed-note{padding:6px 12px;background:#f4f7fb;border-bottom:1px solid #e5eaf1}
 @media(prefers-reduced-motion:reduce){.win-opening,.win-closing,.win-minimizing,.win.maximized.win-opening{animation:none!important}}
 @media(max-width:620px){.browser-toolbar{padding:6px;gap:3px}.browser-toolbar>button{min-width:29px;padding:7px 6px}.browser-toolbar form button{padding:7px}.browser-start{padding:16px}.browser-frame{min-height:280px}}
+
+
+/* Version 3.2 — system-wide motion and interaction polish */
+@keyframes simPanelEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes simDesktopEnter{from{opacity:0;filter:brightness(.55) blur(5px);transform:scale(1.018)}to{opacity:1;filter:brightness(1) blur(0);transform:scale(1)}}
+@keyframes simIconEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes simToastEnter{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes simToastExit{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,8px)}}
+@keyframes simTaskPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
+.os-desktop-enter{animation:simDesktopEnter .7s cubic-bezier(.2,.75,.25,1) both}
+.desktop-icons .desktop-icon{animation:simIconEnter .42s both}
+.desktop-icons .desktop-icon:nth-child(2){animation-delay:.07s}
+.desktop-icons .desktop-icon:nth-child(3){animation-delay:.14s}
+.desktop-icons .desktop-icon:nth-child(4){animation-delay:.21s}
+.start-menu:not(.hidden),.search-panel:not(.hidden),.quick-panel:not(.hidden),.calendar-panel:not(.hidden){animation:simPanelEnter .2s cubic-bezier(.2,.8,.2,1) both}
+.task-icon,.desktop-icon,.pin,.toggle,.quiet-btn,.system-tray button,.win-controls button{transition:background-color .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease}
+.task-icon:hover,.desktop-icon:hover,.pin:hover{transform:translateY(-2px)}
+.task-icon:active,.pin:active,.toggle:active{transform:scale(.94)}
+.task-running button.active{animation:simTaskPulse .35s ease-out}
+.toast.show{animation:simToastEnter .2s ease-out both}
+.win{transition:box-shadow .2s ease,border-radius .2s ease}
+.win.maximized{transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease}
+.titlebar{transition:background-color .15s ease}
+.win:focus-within{box-shadow:0 22px 75px #0007,0 0 0 1px #ffffff55}
+.desktop:before{animation:simAmbient 14s ease-in-out infinite alternate}
+@keyframes simAmbient{from{transform:translate(-50%,-50%) rotate(0deg) scale(.96);opacity:.42}to{transform:translate(-50%,-50%) rotate(18deg) scale(1.06);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.os-desktop-enter,.desktop-icons .desktop-icon,.start-menu:not(.hidden),.search-panel:not(.hidden),.quick-panel:not(.hidden),.calendar-panel:not(.hidden),.task-running button.active,.toast.show{animation:none!important}.desktop:before{animation:none!important}.task-icon,.desktop-icon,.pin,.toggle,.quiet-btn,.system-tray button,.win-controls button,.win{transition:none!important}}
