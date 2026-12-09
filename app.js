@@ -34,7 +34,8 @@ function view(id){
 function wire(w,id){
  w.addEventListener("pointerdown",()=>focus(w));
  qa("[data-act]",w).forEach(b=>b.onclick=()=>{if(b.dataset.act==="close"){w.classList.remove("win-opening");w.classList.add("win-closing");setTimeout(()=>{w.remove();renderTasks()},180)}if(b.dataset.act==="min"){w.classList.add("win-minimizing");setTimeout(()=>{w.classList.remove("win-minimizing");w.classList.add("minimized");renderTasks()},160)}if(b.dataset.act==="max")w.classList.toggle("maximized")});
- if(id==="x64vm")setupX64VM(w);\n if(id==="explorer")setupExplorer(w);
+ if(id==="x64vm")setupX64VM(w);
+ if(id==="explorer")setupExplorer(w);
  if(id==="notepad")setupNote(w);
  if(id==="calculator")setupCalc(w);
  if(id==="settings")setupSettings(w);
