@@ -23,3 +23,61 @@
 
 /* Simulated operating-system startup and sign-in shell */
 .os-session-hidden .desktop{visibility:hidden}
+
+
+/* SimOS Core 3.0 — System Center and tablet controls */
+.sim-system-win{width:min(850px,calc(100vw - 24px));height:min(590px,calc(100dvh - 90px));left:50%;top:46%;transform:translate(-50%,-50%);resize:both;min-width:300px;min-height:320px}
+.sim-system-body{display:flex!important;min-height:0;padding:0!important;overflow:hidden}
+.sim-nav{width:165px;flex:0 0 165px;padding:12px 8px;background:#f4f6fa;border-right:1px solid #e1e6ee;overflow:auto}
+.sim-nav button{display:block;width:100%;padding:11px 9px;margin:2px 0;border:0;border-radius:7px;text-align:left;background:transparent;color:#263247;font-size:13px;cursor:pointer}
+.sim-nav button.selected,.sim-nav button:hover{background:#e3edf9;color:#174d83}
+.sim-content{flex:1;min-width:0;overflow:auto;padding:20px;color:#263247}
+.sim-content h2{font-size:23px;font-weight:550;margin:0 0 6px}
+.sim-muted,.sim-footnote{font-size:12px;color:#718096;line-height:1.5}
+.sim-footnote{margin-top:18px}
+.sim-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.sim-stat-grid article,.sim-card{border:1px solid #e1e7ef;border-radius:9px;padding:13px;background:#fff}
+.sim-stat-grid b{display:block;font-size:21px;overflow-wrap:anywhere}
+.sim-stat-grid span{display:block;color:#718096;font-size:11px;margin-top:5px}
+.sim-card{margin:12px 0;font-size:13px}
+.sim-card h3{font-size:15px;margin:0 0 8px}
+.sim-card p{margin:7px 0;color:#536174}
+.sim-action,.sim-table button{border:1px solid #cbd6e4;background:#f8fafc;color:#24364b;padding:8px 11px;border-radius:6px;font-size:12px;cursor:pointer}
+.sim-action:disabled{opacity:.55;cursor:default}
+.sim-action.danger{color:#a33}
+.sim-check{font-size:12px;padding:6px 0;color:#26734b}
+.sim-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e8edf3;font-size:13px}
+.sim-list-row>div:first-child{min-width:0}
+.sim-list-row b,.sim-list-row small{display:block}
+.sim-list-row small{font-size:11px;color:#718096;margin-top:4px;line-height:1.4}
+.sim-switch{border:1px solid #cbd6e4;background:#f4f6f9;border-radius:20px;padding:7px 12px;min-width:85px;font-size:11px}
+.sim-switch.on{background:#e3f3e9;color:#17683a;border-color:#b5dfc4}
+.sim-table{font-size:12px}
+.sim-table-head,.sim-table-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 58px;gap:8px;align-items:center;padding:10px 4px;border-bottom:1px solid #e8edf3}
+.sim-table-head{font-weight:650;color:#65748a}
+.sim-table-row button{padding:6px}
+.sim-meter{height:9px;border-radius:9px;background:#e8edf4;overflow:hidden;margin:12px 0}
+.sim-meter span{display:block;height:100%;background:#438bd0;border-radius:9px}
+.sim-folder{display:inline-block;margin:5px 10px 5px 0;font-size:12px}
+.sim-inline-form{display:flex;gap:8px;margin-top:16px}
+.sim-inline-form input{min-width:0;flex:1;border:1px solid #ccd6e3;border-radius:6px;padding:9px}
+.sim-row-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.sim-keyboard{position:fixed;z-index:100000;left:50%;bottom:75px;transform:translateX(-50%);width:min(620px,calc(100vw - 16px));padding:10px;background:#202b3b;border:1px solid #ffffff30;border-radius:12px;box-shadow:0 10px 40px #0006}
+.sim-keyboard.hidden{display:none}
+.sim-kbd-head{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:12px;padding:0 3px 8px}
+.sim-kbd-head button,.sim-kbd-row button{border:1px solid #ffffff25;background:#ffffff16;color:#fff;border-radius:6px;min-height:37px}
+.sim-kbd-row{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.sim-kbd-row button{flex:1;min-width:0;font-size:14px;touch-action:manipulation}
+.sim-kbd-row .space{flex:5}
+@media(max-width:620px){
+ .sim-system-win{left:8px!important;top:8px!important;transform:none!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 82px)!important;min-width:0;min-height:0;resize:none}
+ .sim-nav{width:112px;flex-basis:112px;padding:8px 5px}
+ .sim-nav button{font-size:11px;padding:10px 6px}
+ .sim-content{padding:12px}
+ .sim-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sim-stat-grid b{font-size:18px}
+ .sim-list-row{align-items:flex-start}
+ .sim-row-actions{flex-direction:column}
+ .sim-table-head,.sim-table-row{grid-template-columns:minmax(0,1fr) 66px 48px}
+ .sim-keyboard{bottom:68px}
+}
