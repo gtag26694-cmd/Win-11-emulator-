@@ -1,6 +1,6 @@
 # Windows 11 Simulator
 
-A browser-based desktop simulation inspired by Windows 11. It is a standalone website, **not** the actual Windows operating system or a virtual machine.
+A browser-based Windows 11-style operating-system simulation. It now includes a simulated firmware/boot sequence, boot manager stage, virtual kernel/service startup, sign-in screen, lock screen, power states and an interactive desktop session. It is not the actual Windows operating system or a virtual machine.
 
 ## Included features
 
