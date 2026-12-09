@@ -65,3 +65,11 @@ MIT
 - Added open, close and minimize window transitions, respecting the device's reduced-motion preference.
 - Browser downloads are handled by Safari/iPadOS. A downloaded Windows executable, Mac app or other native binary cannot be launched by this browser simulator.
 - Apps that run inside the simulator must be web apps specifically built for its app environment; arbitrary downloaded code is not executed.
+
+
+### Version 3.2 — Full interface animation pass
+- Added a smoother animated transition from sign-in into the desktop, plus animated startup branding and profile reveal.
+- Added entrance motion for Start, Search, Quick Settings and Calendar panels.
+- Added desktop icon entrance effects, taskbar hover/press feedback, active-app pulse and animated notifications.
+- Added a subtle animated desktop background glow and improved window focus/maximize transitions.
+- Animations respect the device's reduced-motion preference.
