@@ -163,9 +163,21 @@ document.addEventListener("pointerdown",e=>{
  if(!item)return;
  const scope=item.closest(".win")||document;
  const selector=item.matches(".file-item")?".file-item":item.matches(".library-card")?".library-card":".desktop-icon,.pin";
- qa(selector,scope).forEach(x=>x.classList.remove("is-selected"));
- item.classList.add("is-selected");
+ qa(selector,scope).forEach(x=>{x.classList.remove("is-selected","is-pressed")});
+ item.classList.add("is-selected","is-pressed");
 });
+document.addEventListener("pointerup",()=>qa(".is-pressed").forEach(x=>x.classList.remove("is-pressed")));
+document.addEventListener("pointercancel",()=>qa(".is-pressed").forEach(x=>x.classList.remove("is-pressed")));
+function centerSearchPanel(){
+ const el=q("#searchPanel");
+ if(!el||el.classList.contains("hidden"))return;
+ if(window.innerWidth<=620){
+  el.style.left="10px";el.style.right="10px";el.style.transform="none";
+ }else{
+  el.style.right="auto";el.style.transform="none";
+  el.style.left=Math.max(12,(window.innerWidth-el.getBoundingClientRect().width)/2)+"px";
+ }
+}
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-open]");
  if(!b)return;
@@ -181,8 +193,8 @@ document.addEventListener("dblclick",e=>{
  if(b){e.preventDefault();openApp(b.dataset.open)}
 });
 q("#startBtn").onclick=()=>{const el=q("#startMenu"),show=el.classList.contains("hidden");panel(show?"startMenu":null);if(show){alignStartMenu();q("#startSearch").focus()}};
-window.addEventListener("resize",alignStartMenu);
-q("#taskSearchBtn").onclick=()=>{const show=q("#searchPanel").classList.contains("hidden");panel(show?"searchPanel":null);if(show)q("#quickSearch").focus()};
+window.addEventListener("resize",()=>{alignStartMenu();centerSearchPanel()});
+q("#taskSearchBtn").onclick=()=>{const show=q("#searchPanel").classList.contains("hidden");panel(show?"searchPanel":null);if(show){centerSearchPanel();q("#quickSearch").focus()}};
 q("#trayBtn").onclick=()=>{const show=q("#quickPanel").classList.contains("hidden");panel(show?"quickPanel":null)};
 q("#clockBtn").onclick=()=>{const show=q("#calendarPanel").classList.contains("hidden");panel(show?"calendarPanel":null)};
 q("#quickSettings").onclick=()=>openApp("settings");
