@@ -73,3 +73,10 @@ MIT
 - Added desktop icon entrance effects, taskbar hover/press feedback, active-app pulse and animated notifications.
 - Added a subtle animated desktop background glow and improved window focus/maximize transitions.
 - Animations respect the device's reduced-motion preference.
+
+
+### Version 3.3 — Personalization
+- Expanded Settings > Personalization with more accent colors and five built-in wallpapers.
+- Added custom image wallpaper selection (images up to 1.8 MB), saved locally in the browser.
+- Added dark/light taskbar theme, centered/left taskbar alignment and a glass-effects toggle.
+- Personalization choices persist when the simulator is reopened in the same browser.
