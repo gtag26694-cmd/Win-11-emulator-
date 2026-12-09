@@ -363,3 +363,24 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
  background:#e6f2ff!important;border-color:#80b8ed!important;box-shadow:inset 0 0 0 1px #c3def8
 }
 .vm-engine-frame{cursor:default!important}
+
+
+/* Selection feedback and reliably centered taskbar search */
+.desktop-icon:active,.pin:active,.file-item:active,.library-card:active{
+ outline:2px solid rgba(83,157,235,.95)!important;
+ outline-offset:-2px;
+ filter:brightness(.94);
+}
+@keyframes searchPanelEnterCentered{
+ from{opacity:0;translate:0 14px;scale:.985}
+ to{opacity:1;translate:0 0;scale:1}
+}
+.search-panel:not(.hidden){
+ animation:searchPanelEnterCentered .2s cubic-bezier(.2,.8,.2,1) both;
+}
+@media(min-width:621px){
+ .search-panel{left:50%;right:auto;transform:translateX(-50%)}
+}
+@media(max-width:620px){
+ .search-panel{left:10px;right:10px;transform:none}
+}
