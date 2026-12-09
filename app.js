@@ -157,6 +157,15 @@ function setupClock(w){let start=0,elapsed=0,timer=null;const update=()=>{const 
 function renderStart(){q("#pinnedApps").innerHTML=apps.slice(0,12).map(a=>'<button class="pin" data-open="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join("");}
 function updateClock(){const d=new Date();q("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});q("#dateSmall").textContent=d.toLocaleDateString();q("#calendarTime").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});q("#calendarDate").textContent=d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})}
 function renderCalendarPanel(){const d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();q("#calendarGrid").innerHTML=["S","M","T","W","T","F","S"].map(x=>"<span>"+x+"</span>").join("")+Array(first).fill("<i></i>").join("")+Array.from({length:days},(_,i)=>'<span class="'+(i+1===d.getDate()?"today":"")+'">'+(i+1)+'</span>').join("")}
+document.addEventListener("pointerdown",e=>{
+ if(e.button!==0)return;
+ const item=e.target.closest(".desktop-icon[data-open],.pin[data-open],.file-item[data-file-index],.library-card[data-launch]");
+ if(!item)return;
+ const scope=item.closest(".win")||document;
+ const selector=item.matches(".file-item")?".file-item":item.matches(".library-card")?".library-card":".desktop-icon,.pin";
+ qa(selector,scope).forEach(x=>x.classList.remove("is-selected"));
+ item.classList.add("is-selected");
+});
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-open]");
  if(!b)return;
