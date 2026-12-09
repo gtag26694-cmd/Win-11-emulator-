@@ -328,3 +328,22 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
 .vm-banner a:hover{text-decoration:underline}
 .vm-engine-frame{display:block;width:100%;flex:1 1 auto;min-height:230px;border:0;background:#0b1019}
 @media(max-width:600px){.vm-shell{margin:-12px}.vm-banner{padding:9px 10px}.vm-banner p{font-size:10px}.vm-engine-frame{min-height:260px}}
+
+
+/* x86-64 guest boot controls and Windows hardware readiness */
+.vm-banner-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vm-live-tag{border:1px solid #3c668e;border-radius:999px;padding:4px 9px;color:#a9d7ff!important;font-size:10px!important;white-space:nowrap}
+.vm-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.vm-actions button{background:#245b91;color:#fff;border:1px solid #397dbb;border-radius:5px;padding:7px 10px;font-size:11px;cursor:pointer}
+.vm-actions a{font-size:10px;color:#9acbff;text-decoration:none}
+.vm-actions a:hover{text-decoration:underline}
+.vm-compat{padding:11px 14px;background:#101927;border-top:1px solid #26364b;flex:0 0 auto}
+.vm-compat h3{font-size:12px;margin:0 0 4px;color:#f1f5fb}
+.vm-compat-intro,.vm-footnote{font-size:10px;line-height:1.4;color:#a9b8ca;margin:3px 0 7px}
+.vm-spec{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid #253246;font-size:10px}
+.vm-spec span{color:#d6dfeb}
+.vm-spec b{text-align:right;font-weight:600}
+.vm-yes{color:#80d6a0}
+.vm-no{color:#f0b5a5}
+.vm-footnote{margin:7px 0 0}
+@media(max-width:600px){.vm-compat{padding:9px}.vm-spec{font-size:9px}.vm-actions{gap:6px}.vm-actions button{padding:7px 8px}}
