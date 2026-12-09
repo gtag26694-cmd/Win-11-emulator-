@@ -1,6 +1,6 @@
-# Windows 11 Simulator
+# Windows 11 Simulator + x86-64 VM workspace
 
-A browser-based Windows 11-style operating-system simulation. It now includes a simulated firmware/boot sequence, boot manager stage, virtual kernel/service startup, sign-in screen, lock screen, power states and an interactive desktop session. It is not the actual Windows operating system or a virtual machine.
+A browser-based desktop shell with an experimental embedded x86-64 virtual machine workspace. The desktop apps remain simulations; the separate x86-64 VM app embeds the v86_64 open-source PC emulator project.
 
 ## Included features
 
@@ -22,7 +22,7 @@ A browser-based Windows 11-style operating-system simulation. It now includes a 
 - **Task Manager:** view and close simulator app windows
 - **Calendar, Clock/Stopwatch, Widgets, App Library and About
 
-### Simulated OS core (Version 3.0)
+### Experimental x86-64 virtual machine\n- Added an x86-64 VM workspace that embeds the v86_64 browser PC emulator manager.\n- The upstream engine reports support for 64-bit Linux guests and legacy 32-bit guests.\n- Guest OS images are selected and run by the VM manager; this project does not bundle operating-system images.\n- Windows 11 is not supported by this embedded engine at this stage. Its emulated device/firmware capabilities do not provide the complete Windows 11 platform requirements.\n- The VM runs as a separate embedded page; it is not yet integrated into the simulated desktop file system or window process model.\n\n### Simulated OS core (Version 3.0)
 - **System Center:** overview, live simulator processes, virtual services, storage usage, packages, profiles and recovery
 - **Service manager:** start and stop optional virtual services; required services remain protected
 - **Package manager:** install or remove optional simulator package entries
@@ -44,11 +44,11 @@ Open index.html in a modern browser, or enable GitHub Pages:
 
 ## Important limitations
 
-This project is a front-end simulation. It cannot boot or install Windows, run EXE files, install Windows applications, access operating-system files, or provide real Windows services. The browser app can only work with files the user explicitly selects. Embedded websites may refuse to load in an iframe. Notes, preferences and virtual folders are stored in the current browser's local storage.
+The desktop shell and its built-in apps are simulations. The x86-64 VM workspace is a separate embedded third-party emulator and can boot only guest systems supported by that engine. It does not currently boot or install Windows 11, run Windows 11 applications, or connect guest storage to the simulated File Explorer. The browser app can only work with files the user explicitly selects. Embedded websites may refuse to load in an iframe. Notes, preferences and virtual folders are stored in the current browser's local storage.
 
 ## Files
 
-- index.html — desktop and taskbar structure
+- index.html — desktop and taskbar structure\n- x86-64 VM workspace — embeds the v86_64 VM manager hosted by its upstream project
 - style.css — visual design and responsive layout
 - app.js — desktop window manager and built-in apps
 - boot.js — simulated startup, sign-in and power states
