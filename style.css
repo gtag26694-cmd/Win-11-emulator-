@@ -301,3 +301,18 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
 /* Version 3.8 — web search shortcut */
 .browser-search-form .browser-web-search{background:#334155;color:#fff;border:0;border-radius:22px;padding:11px 16px;font-weight:600}.browser-frame{display:block;background:#fff;min-height:100%;}
 @media(max-width:620px){.browser-search-form .browser-web-search{min-height:44px}}
+
+
+/* Version 3.9 — browser compatibility guidance and quick links */
+.browser-home-shortcuts{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:22px auto 0}
+.browser-home-shortcuts button{border:1px solid #cbd5e1;border-radius:18px;background:#fff;color:#334155;padding:9px 15px;font-weight:600;cursor:pointer}
+.browser-home-shortcuts button:active{transform:scale(.97)}
+.browser-compat-notice{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12px;background:linear-gradient(transparent,#e9eef5 22%)}
+.browser-compat-card{max-width:650px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:13px;padding:14px 16px;box-shadow:0 8px 30px #0f172a25;color:#1e293b}
+.browser-compat-card b{font-size:15px}
+.browser-compat-card p{font-size:13px;line-height:1.45;color:#475569;margin:6px 0 12px}
+.browser-compat-card div{display:flex;gap:8px;flex-wrap:wrap}
+.browser-compat-card button{border:0;border-radius:8px;padding:9px 13px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.browser-compat-card button+button{background:#334155}
+.browser-frame{width:100%;height:100%;border:0}
+@media(max-width:620px){.browser-home-shortcuts{gap:7px}.browser-home-shortcuts button{min-height:40px}.browser-compat-notice{padding:8px}.browser-compat-card{padding:12px}.browser-compat-card p{font-size:12px}}
