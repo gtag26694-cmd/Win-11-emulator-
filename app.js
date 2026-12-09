@@ -70,6 +70,11 @@ function setupSettings(w){const host=q("#settingsContent",w);function page(name)
 function setupBrowser(w){
  let current="",history=[],historyIndex=-1;
  const view=q("#browserView",w),address=q("#browserUrl",w);
+ // Mobile Safari can occasionally miss the initial focus on dynamically-created inputs.
+ // Keep the address field directly focusable from a real touch interaction.
+ address.addEventListener("pointerdown",e=>e.stopPropagation());
+ address.addEventListener("touchend",()=>{address.focus({preventScroll:true})},{passive:true});
+ address.addEventListener("click",()=>{if(document.activeElement!==address)address.focus()});
  const start=()=>'<div class="browser-start"><div style="font-size:48px">🌐</div><h1>Welcome to Browser</h1><form id="browserHomeForm"><input id="homeQuery" placeholder="Search the web or enter an address"></form><p>Some sites block embedded browsing. Use ↗ to open them in a separate Safari tab.</p></div>';
  const normalize=raw=>{let u=raw.trim();if(!u)return "";if(!/^https?:\/\//i.test(u))u=u.includes(".")&&!u.includes(" ")?"https://"+u:"https://www.google.com/search?q="+encodeURIComponent(u);const p=new URL(u);if(!["http:","https:"].includes(p.protocol))throw new Error("Only web addresses are supported.");return p.href};
  const render=()=>{if(!current){address.value="";view.innerHTML=start();bindHome();return}address.value=current;view.innerHTML='<div class="browser-embed-note">Some websites block embedded browsing. If this page does not load, choose ↗ to open it in Safari.</div><iframe class="browser-frame" title="Website" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="'+escapeHTML(current)+'"></iframe>'};
