@@ -8,6 +8,16 @@ const appBy=id=>apps.find(a=>a.id===id);
 function notify(msg){const el=q("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300)}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function panel(id){["startMenu","searchPanel","quickPanel","calendarPanel"].forEach(x=>q("#"+x)?.classList.toggle("hidden",x!==id))}
+function alignStartMenu(){
+ const menu=q("#startMenu"),button=q("#startBtn");
+ if(!menu||!button||menu.classList.contains("hidden"))return;
+ if(window.innerWidth<=620){menu.style.left="";menu.style.right="";menu.style.transform="";return}
+ const r=button.getBoundingClientRect();
+ const width=menu.getBoundingClientRect().width||Math.min(620,window.innerWidth-24);
+ const half=width/2;
+ const center=Math.max(half+12,Math.min(window.innerWidth-half-12,r.left+r.width/2));
+ menu.style.left=center+"px";menu.style.right="auto";menu.style.transform="translateX(-50%)";
+}
 function focus(w){qa(".win").forEach(x=>x.style.zIndex=++z);w.style.zIndex=++z;renderTasks()}
 function openApp(id){panel(null);let w=q('.win[data-app="'+id+'"]');if(w){w.classList.remove("minimized");w.classList.remove("win-closing");w.classList.add("win-opening");setTimeout(()=>w.classList.remove("win-opening"),240);focus(w);return}
  const a=appBy(id);if(!a)return;w=document.createElement("section");w.className="win";w.dataset.app=id;w.style.zIndex=++z;w.innerHTML='<header class="titlebar"><div class="win-title"><span>'+a.icon+'</span><span>'+a.name+'</span></div><div class="win-controls"><button data-act="min" title="Minimize">—</button><button data-act="max" title="Maximize">□</button><button data-act="close" title="Close">×</button></div></header><div class="win-body '+(["notepad","paint","media"].includes(id)?"no-pad":"")+'">'+view(id)+'</div>';
@@ -48,7 +58,10 @@ function wire(w,id){
  if(id==="calendar")renderBigCalendar(w);
  if(id==="clock")setupClock(w);
  if(id==="widgets"){const update=()=>{q("#widgetDate",w).textContent=new Date().toLocaleDateString();q("#widgetTime",w).textContent=new Date().toLocaleTimeString()};update();w._timer=setInterval(update,1000)}
- if(id==="store")w.addEventListener("click",e=>{const b=e.target.closest("[data-launch]");if(b)openApp(b.dataset.launch)});
+ if(id==="store"){
+  w.addEventListener("click",e=>{const b=e.target.closest("[data-launch]");if(b){qa(".library-card",w).forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected")}});
+  w.addEventListener("dblclick",e=>{const b=e.target.closest("[data-launch]");if(b)openApp(b.dataset.launch)});
+ }
 }
 function drag(w){const bar=q(".titlebar",w);let on=false,sx=0,sy=0,l=0,t=0;bar.addEventListener("pointerdown",e=>{if(e.target.closest(".win-controls")||w.classList.contains("maximized"))return;on=true;focus(w);const r=w.getBoundingClientRect();sx=e.clientX;sy=e.clientY;l=r.left;t=r.top;bar.setPointerCapture(e.pointerId)});bar.addEventListener("pointermove",e=>{if(!on)return;w.style.left=Math.max(0,Math.min(innerWidth-150,l+e.clientX-sx))+"px";w.style.top=Math.max(0,Math.min(innerHeight-100,t+e.clientY-sy))+"px";w.style.transform="none"});bar.addEventListener("pointerup",()=>on=false);bar.addEventListener("pointercancel",()=>on=false);bar.addEventListener("dblclick",()=>w.classList.toggle("maximized"))}
 function renderTasks(){const host=q("#taskRunning");if(!host)return;host.innerHTML="";qa(".win").forEach(w=>{const b=document.createElement("button");b.textContent=(appBy(w.dataset.app)?.icon||"▣")+" "+(appBy(w.dataset.app)?.name||"App");b.className=w.classList.contains("minimized")?"":"active";b.onclick=()=>{w.classList.remove("minimized");focus(w)};host.append(b)})}
@@ -59,7 +72,45 @@ function setupX64VM(w){
  boot.onclick=()=>{status.textContent="Restarting Alpine profile…";frame.src="https://portlandhodl.github.io/v86_64/?profile=alpine-virt&reload="+Date.now()};
  frame.addEventListener("load",()=>{status.textContent="VM manager loaded · Alpine profile requested; confirm the guest reaches its shell"});
 }
-function setupExplorer(w){let path="Home";const render=()=>{const fs=virtualFiles();q("#pathLabel",w).textContent=path;q("#fileGrid",w).innerHTML=(fs[path]||[]).map((f,i)=>'<button class="file-item" data-file-index="'+i+'"><span>'+(f.type==="folder"?"📁":f.type==="drive"?"💽":"📄")+'</span><span>'+escapeHTML(f.name)+'</span></button>').join("")||'<p class="empty-files">This folder is empty.</p>';qa("[data-path]",w).forEach(b=>b.classList.toggle("selected",b.dataset.path===path));};w.addEventListener("click",e=>{const p=e.target.closest("[data-path]");if(p){path=p.dataset.path;render()}const f=e.target.closest("[data-file-index]");if(f){const item=(virtualFiles()[path]||[])[+f.dataset.fileIndex];if(!item)return;if(item.type==="folder"||item.type==="drive"){if(!virtualFiles()[item.name]){const fs=virtualFiles();fs[item.name]=[];saveFiles(fs)}path=item.name;render()}else{activeNote=item.name;openApp("notepad");const nw=q('.win[data-app="notepad"]');q("#noteArea",nw).value=item.text||""}}});q("#newFolder",w).onclick=()=>{const name=prompt("Name the new folder:");if(!name)return;const fs=virtualFiles();fs[path]??=[];if(fs[path].some(x=>x.name===name)){notify("That name already exists.");return}fs[path].push({name,type:"folder"});saveFiles(fs);render()};render()}
+function setupExplorer(w){
+ let path="Home";
+ const render=()=>{
+  const fs=virtualFiles();
+  q("#pathLabel",w).textContent=path;
+  q("#fileGrid",w).innerHTML=(fs[path]||[]).map((f,i)=>'<button class="file-item" data-file-index="'+i+'"><span>'+(f.type==="folder"?"📁":f.type==="drive"?"💽":"📄")+'</span><span>'+escapeHTML(f.name)+'</span></button>').join("")||'<p class="empty-files">This folder is empty.</p>';
+  qa("[data-path]",w).forEach(b=>b.classList.toggle("selected",b.dataset.path===path));
+ };
+ const openFileItem=f=>{
+  const item=(virtualFiles()[path]||[])[+f.dataset.fileIndex];
+  if(!item)return;
+  if(item.type==="folder"||item.type==="drive"){
+   if(!virtualFiles()[item.name]){const fs=virtualFiles();fs[item.name]=[];saveFiles(fs)}
+   path=item.name;render();
+  }else{
+   activeNote=item.name;openApp("notepad");
+   const nw=q('.win[data-app="notepad"]');
+   if(nw)q("#noteArea",nw).value=item.text||"";
+  }
+ };
+ w.addEventListener("click",e=>{
+  const p=e.target.closest("[data-path]");
+  if(p){path=p.dataset.path;render();return}
+  const f=e.target.closest("[data-file-index]");
+  if(f){qa(".file-item",w).forEach(x=>x.classList.remove("is-selected"));f.classList.add("is-selected")}
+ });
+ w.addEventListener("dblclick",e=>{
+  const f=e.target.closest("[data-file-index]");
+  if(f)openFileItem(f);
+ });
+ q("#newFolder",w).onclick=()=>{
+  const name=prompt("Name the new folder:");
+  if(!name)return;
+  const fs=virtualFiles();fs[path]??=[];
+  if(fs[path].some(x=>x.name===name)){notify("That name already exists.");return}
+  fs[path].push({name,type:"folder"});saveFiles(fs);render();
+ };
+ render();
+}
 function setupNote(w){const area=q("#noteArea",w);const notes=JSON.parse(store.get("notes","{}"));area.value=notes[activeNote]??(activeNote==="Welcome.txt"?"Welcome to your desktop!\\n\\nYour notes are saved in this browser.":"");const save=()=>{const n=JSON.parse(store.get("notes","{}"));n[activeNote]=area.value;store.set("notes",JSON.stringify(n));q("#noteStatus",w).textContent="Saved · "+activeNote};area.addEventListener("input",()=>{save()});q("#noteSave",w).onclick=()=>{save();notify("Note saved")};q("#noteNew",w).onclick=()=>{if(area.value&&!confirm("Create a new note? Current text is saved."))return;save();activeNote=prompt("New note name","Untitled.txt")||activeNote;area.value=JSON.parse(store.get("notes","{}"))[activeNote]||"";save()};q("#noteDownload",w).onclick=()=>download(activeNote,area.value,"text/plain")}
 function download(name,data,type){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function setupCalc(w){let v="0",stored=null,op=null,next=true;const display=q("#calcDisplay",w),expr=q("#calcExpr",w);function show(){display.textContent=v;expr.textContent=stored!==null?stored+" "+op:""}function press(k){if("0123456789.".includes(k)){if(next){v=k==="."?"0.":k;next=false}else if(k!=="."||!v.includes("."))v=v==="0"&&k!=="."?k:v+k}else if(k==="C"||k==="CE"){v="0";stored=null;op=null;next=true}else if(k==="⌫"){v=v.length>1?v.slice(0,-1):"0"}else if(k==="±"){v=String(-Number(v))}else if(k==="%"){v=String(Number(v)/100)}else if(k==="√"){v=String(Math.sqrt(Number(v)))}else if(k==="x²"){v=String(Number(v)**2)}else if(k==="1/x"){v=String(1/Number(v))}else if(k==="="&&op){const a=stored,b=Number(v);v=String(op==="+"?a+b:op==="−"?a-b:op==="×"?a*b: b===0?"Error":a/b);stored=null;op=null;next=true}else if(["+","−","×","÷"].includes(k)){stored=Number(v);op=k;next=true}show()}qa("[data-key]",w).forEach(b=>b.onclick=()=>press(b.dataset.key))}
@@ -106,8 +157,22 @@ function setupClock(w){let start=0,elapsed=0,timer=null;const update=()=>{const 
 function renderStart(){q("#pinnedApps").innerHTML=apps.slice(0,12).map(a=>'<button class="pin" data-open="'+a.id+'"><span>'+a.icon+'</span>'+a.name+'</button>').join("");}
 function updateClock(){const d=new Date();q("#clock").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});q("#dateSmall").textContent=d.toLocaleDateString();q("#calendarTime").textContent=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});q("#calendarDate").textContent=d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})}
 function renderCalendarPanel(){const d=new Date(),first=new Date(d.getFullYear(),d.getMonth(),1).getDay(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();q("#calendarGrid").innerHTML=["S","M","T","W","T","F","S"].map(x=>"<span>"+x+"</span>").join("")+Array(first).fill("<i></i>").join("")+Array.from({length:days},(_,i)=>'<span class="'+(i+1===d.getDate()?"today":"")+'">'+(i+1)+'</span>').join("")}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openApp(b.dataset.open)});
-q("#startBtn").onclick=()=>{const el=q("#startMenu"),show=el.classList.contains("hidden");panel(show?"startMenu":null);if(show)q("#startSearch").focus()};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-open]");
+ if(!b)return;
+ if(b.matches(".desktop-icon,.pin")&&e.detail!==0){
+  qa(".desktop-icon.is-selected,.pin.is-selected").forEach(x=>x.classList.remove("is-selected"));
+  b.classList.add("is-selected");
+  return;
+ }
+ openApp(b.dataset.open);
+});
+document.addEventListener("dblclick",e=>{
+ const b=e.target.closest(".desktop-icon[data-open],.pin[data-open]");
+ if(b){e.preventDefault();openApp(b.dataset.open)}
+});
+q("#startBtn").onclick=()=>{const el=q("#startMenu"),show=el.classList.contains("hidden");panel(show?"startMenu":null);if(show){alignStartMenu();q("#startSearch").focus()}};
+window.addEventListener("resize",alignStartMenu);
 q("#taskSearchBtn").onclick=()=>{const show=q("#searchPanel").classList.contains("hidden");panel(show?"searchPanel":null);if(show)q("#quickSearch").focus()};
 q("#trayBtn").onclick=()=>{const show=q("#quickPanel").classList.contains("hidden");panel(show?"quickPanel":null)};
 q("#clockBtn").onclick=()=>{const show=q("#calendarPanel").classList.contains("hidden");panel(show?"calendarPanel":null)};
