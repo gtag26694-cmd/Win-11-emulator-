@@ -57,3 +57,11 @@ This project is a front-end simulation. It cannot boot or install Windows, run E
 ## License
 
 MIT
+
+
+### Version 3.1 — Browser and window polish
+- Improved the in-simulator browser with address/search navigation, back, forward, refresh, home, open-in-new-tab and a direct-file-address action.
+- Websites that prohibit iframe embedding may not render inside the simulator; open those in a normal Safari tab instead.
+- Added open, close and minimize window transitions, respecting the device's reduced-motion preference.
+- Browser downloads are handled by Safari/iPadOS. A downloaded Windows executable, Mac app or other native binary cannot be launched by this browser simulator.
+- Apps that run inside the simulator must be web apps specifically built for its app environment; arbitrary downloaded code is not executed.
