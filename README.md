@@ -76,3 +76,11 @@ MIT
 - Some sites deliberately block iframes or require browser features that sandboxing restricts. Those sites cannot be forced to work inside a browser-only simulator; use the external control only when needed.
 
 - ### credits: me (so far)
+
+
+## Version 3.7 — built-in Browser search
+- Added an in-emulator search screen powered by the Wikimedia public API.
+- Search results appear inside the Browser app; selecting a result opens an in-app article summary.
+- Back, forward, refresh, and Home work across search results, article summaries, and website views.
+- Direct website addresses still open in the embedded viewer when the destination permits iframe embedding.
+- Built-in search covers Wikipedia articles, not the entire web, and does not bypass website embedding restrictions.
