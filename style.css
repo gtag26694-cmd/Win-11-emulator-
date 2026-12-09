@@ -235,3 +235,24 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
   .desktop-icon{width:62px}
   .sim-stat-grid{gap:6px}
 }
+
+
+/* Mobile browser input focus and text-entry reliability */
+@media (max-width: 820px) {
+  .browser-toolbar form,
+  .browser-toolbar form input,
+  .browser-start form,
+  .browser-start input {
+    position: relative;
+    z-index: 4;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+  .browser-toolbar form input,
+  .browser-start input {
+    -webkit-appearance: none;
+    -webkit-user-select: text;
+    user-select: text;
+    caret-color: #2563eb;
+  }
+}
