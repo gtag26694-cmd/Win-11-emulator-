@@ -88,3 +88,12 @@ MIT
 - Reworked Settings and System Center navigation into touch-friendly horizontal tabs.
 - Improved the browser toolbar, address field sizing, File Explorer navigation, Start menu, and quick panels for narrow screens.
 - Added larger touch targets and iOS safe-area support. This remains a browser-based simulator, not a native Windows environment.
+
+
+### Version 3.5 — iPhone and embedded-browser refinements
+- Tuned the phone taskbar so its app strip and system tray have separate, predictable space on narrow screens.
+- Made Start and Search panels fit within the available phone viewport and improved text-field sizing when the keyboard is shown.
+- Reworked the Browser window as a flex layout so its address field and page view retain usable space on mobile.
+- Changed the Browser address and home search fields to plain text inputs with mobile-friendly keyboard hints, and focus the address field during the native touch gesture.
+- Reflowed File Explorer so its toolbar, horizontal location strip and file list use the available window height.
+- Tested JavaScript syntax before publishing. Device testing is still needed in the ChatGPT in-app browser.
