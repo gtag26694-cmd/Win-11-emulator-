@@ -22,6 +22,18 @@ A browser-based Windows 11-style operating-system simulation. It now includes a 
 - **Task Manager:** view and close simulator app windows
 - **Calendar, Clock/Stopwatch, Widgets, App Library and About
 
+### Simulated OS core (Version 3.0)
+- **System Center:** overview, live simulator processes, virtual services, storage usage, packages, profiles and recovery
+- **Service manager:** start and stop optional virtual services; required services remain protected
+- **Package manager:** install or remove optional simulator package entries
+- **Local profiles:** create and switch between simulator-only user profiles
+- **Recovery:** create up to eight local restore points and restore simulator data
+- **Diagnostics:** run checks against the simulator's own browser-based components
+- **Terminal additions:** oshelp, tasklist, services, diskinfo, profiles, packages and restorepoints
+- **Tablet controls:** an on-screen keyboard and larger touch-friendly System Center layout
+
+The System Center is opened from its desktop icon, Start menu pin or taskbar button. These subsystems are simulated and do not manage the host device or run native applications.
+
 ## Run it
 
 Open index.html in a modern browser, or enable GitHub Pages:
@@ -39,6 +51,8 @@ This project is a front-end simulation. It cannot boot or install Windows, run E
 - index.html — desktop and taskbar structure
 - style.css — visual design and responsive layout
 - app.js — desktop window manager and built-in apps
+- boot.js — simulated startup, sign-in and power states
+- system.js — virtual OS subsystems, System Center and tablet controls
 
 ## License
 
