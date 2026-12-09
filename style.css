@@ -81,3 +81,29 @@
  .sim-table-head,.sim-table-row{grid-template-columns:minmax(0,1fr) 66px 48px}
  .sim-keyboard{bottom:68px}
 }
+
+
+/* Version 3.1 — animated windows and improved embedded browser */
+.win{transform-origin:center center;will-change:transform,opacity}
+.win-opening{animation:simWinOpen .22s cubic-bezier(.2,.8,.2,1) both}
+.win-closing{animation:simWinClose .16s ease-in both;pointer-events:none}
+.win-minimizing{animation:simWinMin .15s ease-in both;pointer-events:none}
+@keyframes simWinOpen{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes simWinClose{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-48%) scale(.94)}}
+@keyframes simWinMin{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,10%) scale(.72)}}
+.win.maximized.win-opening{animation:simWinMaxOpen .2s ease-out both}
+@keyframes simWinMaxOpen{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.browser-toolbar{gap:5px;flex-wrap:nowrap}
+.browser-toolbar>button{flex:0 0 auto;min-width:34px;padding:7px 9px}
+.browser-toolbar form{display:flex;gap:5px;min-width:0;flex:1}
+.browser-toolbar form input{width:100%;min-width:0;border:1px solid #d8dee8;border-radius:5px;padding:7px 9px;font-size:12px}
+.browser-view{height:calc(100% - 48px);min-height:220px;background:#fff;overflow:auto}
+.browser-frame{width:100%;height:100%;min-height:350px;border:0;background:#fff}
+.browser-start{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#243247}
+.browser-start h1{font-size:25px;font-weight:550;margin:12px 0}
+.browser-start form{width:min(480px,100%)}
+.browser-start input{width:100%;padding:13px 16px;border:1px solid #d5deea;border-radius:24px;font-size:14px}
+.browser-start p,.browser-embed-note{font-size:11px;color:#748196;line-height:1.5}
+.browser-embed-note{padding:6px 12px;background:#f4f7fb;border-bottom:1px solid #e5eaf1}
+@media(prefers-reduced-motion:reduce){.win-opening,.win-closing,.win-minimizing,.win.maximized.win-opening{animation:none!important}}
+@media(max-width:620px){.browser-toolbar{padding:6px;gap:3px}.browser-toolbar>button{min-width:29px;padding:7px 6px}.browser-toolbar form button{padding:7px}.browser-start{padding:16px}.browser-frame{min-height:280px}}
