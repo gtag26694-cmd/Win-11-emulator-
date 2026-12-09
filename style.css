@@ -316,3 +316,15 @@ body.high-contrast .win{border:2px solid #111;box-shadow:0 0 0 2px #fff}
 .browser-compat-card button+button{background:#334155}
 .browser-frame{width:100%;height:100%;border:0}
 @media(max-width:620px){.browser-home-shortcuts{gap:7px}.browser-home-shortcuts button{min-height:40px}.browser-compat-notice{padding:8px}.browser-compat-card{padding:12px}.browser-compat-card p{font-size:12px}}
+
+
+/* Real x86-64 VM workspace */
+.vm-shell{height:100%;min-height:320px;display:flex;flex-direction:column;gap:0;background:#0b1019;color:#e8edf6;margin:-16px}
+.vm-banner{padding:12px 15px;background:#151e2c;border-bottom:1px solid #2a384c;flex:0 0 auto}
+.vm-banner b{display:block;font-size:14px;color:#fff}
+.vm-banner span{display:block;font-size:11px;color:#9db3ce;margin-top:3px}
+.vm-banner p{font-size:11px;line-height:1.45;color:#c4cfdd;margin:7px 0}
+.vm-banner a{display:inline-block;font-size:11px;color:#8fc4ff;text-decoration:none}
+.vm-banner a:hover{text-decoration:underline}
+.vm-engine-frame{display:block;width:100%;flex:1 1 auto;min-height:230px;border:0;background:#0b1019}
+@media(max-width:600px){.vm-shell{margin:-12px}.vm-banner{padding:9px 10px}.vm-banner p{font-size:10px}.vm-engine-frame{min-height:260px}}
