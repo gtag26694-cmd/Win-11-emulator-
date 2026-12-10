@@ -1,7 +1,7 @@
 const q=(s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d=""){try{return localStorage.getItem("w11:"+k)??d}catch{return d}},set(k,v){try{localStorage.setItem("w11:"+k,v)}catch{notify("Browser storage is full or unavailable.")}}};
 const apps=[
-["explorer","File Explorer","📁"],["browser","Browser","🌐"],["x64vm","x86-64 VM","🖥️"],["notepad","Notepad","📝"],["calculator","Calculator","🧮"],["settings","Settings","⚙️"],["terminal","Terminal","⌨️"],["paint","Paint","🎨"],["photos","Photos","🖼️"],["taskmgr","Task Manager","📊"],["calendar","Calendar","📅"],["clock","Clock","⏰"],["store","App Library","🛍️"],["media","Media Player","🎵"],["widgets","Widgets","▤"],["gamehub","Game Hub","🎮"],["devicemgr","Device Manager","🧩"],["resmon","Resource Monitor","📈"],["about","About","ⓘ"]
+["explorer","File Explorer","📁"],["browser","Browser","🌐"],["x64vm","x86-64 VM","🖥️"],["notepad","Notepad","📝"],["calculator","Calculator","🧮"],["settings","Settings","⚙️"],["terminal","Terminal","⌨️"],["paint","Paint","🎨"],["photos","Photos","🖼️"],["taskmgr","Task Manager","📊"],["calendar","Calendar","📅"],["clock","Clock","⏰"],["store","Microsoft Store","🛍️"],["media","Media Player","🎵"],["widgets","Widgets","▤"],["gamehub","Game Hub","🎮"],["devicemgr","Device Manager","🧩"],["resmon","Resource Monitor","📈"],["about","About","ⓘ"],["macdesk","Mac Emulator","🍎"]
 ].map(([id,name,icon])=>({id,name,icon}));
 let z=30,toastTimer,activeNote="Welcome.txt",calcValue="0",calcPrev=null,calcOp=null,calcFresh=false;
 const appBy=id=>apps.find(a=>a.id===id);
@@ -37,7 +37,8 @@ function view(id){
  if(id==="taskmgr")return '<div class="simple-app"><h2>Task Manager</h2><p>Apps currently open in this simulator.</p><div id="processList"></div><button class="app-button" id="refreshProcesses">Refresh</button></div>';
  if(id==="calendar")return '<div class="simple-app"><h2 id="calMonth"></h2><div class="calendar-large" id="calLarge"></div><p>Calendar dates are based on your device clock.</p>';
  if(id==="clock")return '<div class="simple-app clock-app"><div id="bigClock"></div><p id="clockDate"></p><h3>Stopwatch</h3><div id="stopwatch">00:00.0</div><button class="app-button" id="swStart">Start</button> <button class="app-button" id="swReset">Reset</button></div>';
- if(id==="store")return '<div class="simple-app"><h2>App Library</h2><p>Built-in simulator apps. These are local features, not Windows Store downloads.</p><div class="library-grid">'+apps.filter(a=>!["store","about"].includes(a.id)).map(a=>'<button class="library-card" data-launch="'+a.id+'"><span>'+a.icon+'</span><b>'+a.name+'</b><small>Included</small></button>').join("")+'</div></div>';
+ if(id==="store")return window.ExtraViews?.store?.()||'<div class="simple-app"><h2>Microsoft Store</h2><p>Store interface loading…</p></div>';
+ if(id==="macdesk")return window.ExtraViews?.macdesk?.()||'<div class="simple-app"><h2>Mac Emulator</h2><p>Mac environment loading…</p></div>';
  if(id==="media")return '<div class="simple-app"><div class="app-hero">🎵</div><h2>Media Player</h2><p>Select an audio file from your device to play it locally.</p><input type="file" id="audioFile" accept="audio/*"><audio id="audioPlayer" controls></audio></div>';
  if(id==="widgets")return '<div class="simple-app"><h2>Widgets</h2><div class="widget-cards"><article>📅<b>Today</b><span id="widgetDate"></span></article><article>🕒<b>Local time</b><span id="widgetTime"></span></article><article>💡<b>Tip</b><span>Right-click the desktop for shortcuts.</span></article></div></div>';
  return '<div class="simple-app"><div class="app-hero">⊞</div><h2>Windows 11 Shell + x86-64 VM</h2><p>The desktop shell and its built-in apps are simulations.</p><p>Open the x86-64 VM app to use a real browser-hosted virtual PC powered by the v86_64 project. Its currently documented guests include 64-bit Linux and legacy PC operating systems; Windows 11 is not supported yet.</p><p>The VM engine is hosted by its upstream project and runs separately from this desktop shell.</p><p>Experimental VM workspace · December 2026</p>';
@@ -58,12 +59,8 @@ function wire(w,id){
  if(id==="taskmgr"){const render=()=>{q("#processList",w).innerHTML=qa(".win").map(x=>'<div class="process-row"><span>'+escapeHTML(appBy(x.dataset.app)?.icon||"▣")+' '+escapeHTML(appBy(x.dataset.app)?.name||"App")+'</span><button data-end="'+x.dataset.app+'">End task</button></div>').join("")};q("#refreshProcesses",w).onclick=render;q("#processList",w).addEventListener("click",e=>{const b=e.target.closest("[data-end]");if(b){q('.win[data-app="'+b.dataset.end+'"]')?.remove();render();renderTasks()}});render()}
  if(id==="calendar")renderBigCalendar(w);
  if(id==="clock")setupClock(w);
- if(["gamehub","devicemgr","resmon","explorer"].includes(id))window.ExtraApps?.[id]?.(w);
+ if(["gamehub","devicemgr","resmon","explorer","store","macdesk"].includes(id))window.ExtraApps?.[id]?.(w);
  if(id==="widgets"){const update=()=>{q("#widgetDate",w).textContent=new Date().toLocaleDateString();q("#widgetTime",w).textContent=new Date().toLocaleTimeString()};update();w._timer=setInterval(update,1000)}
- if(id==="store"){
-  w.addEventListener("click",e=>{const b=e.target.closest("[data-launch]");if(b){qa(".library-card",w).forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected")}});
-  w.addEventListener("dblclick",e=>{const b=e.target.closest("[data-launch]");if(b)openApp(b.dataset.launch)});
- }
 }
 function drag(w){const bar=q(".titlebar",w);let on=false,sx=0,sy=0,l=0,t=0;bar.addEventListener("pointerdown",e=>{if(e.target.closest(".win-controls")||w.classList.contains("maximized"))return;on=true;focus(w);const r=w.getBoundingClientRect();sx=e.clientX;sy=e.clientY;l=r.left;t=r.top;bar.setPointerCapture(e.pointerId)});bar.addEventListener("pointermove",e=>{if(!on)return;w.style.left=Math.max(0,Math.min(innerWidth-150,l+e.clientX-sx))+"px";w.style.top=Math.max(0,Math.min(innerHeight-100,t+e.clientY-sy))+"px";w.style.transform="none"});bar.addEventListener("pointerup",()=>on=false);bar.addEventListener("pointercancel",()=>on=false);bar.addEventListener("dblclick",()=>w.classList.toggle("maximized"))}
 function renderTasks(){const host=q("#taskRunning");if(!host)return;host.innerHTML="";qa(".win").forEach(w=>{const b=document.createElement("button");b.textContent=(appBy(w.dataset.app)?.icon||"▣")+" "+(appBy(w.dataset.app)?.name||"App");b.className=w.classList.contains("minimized")?"":"active";b.onclick=()=>{w.classList.remove("minimized");focus(w)};host.append(b)})}
