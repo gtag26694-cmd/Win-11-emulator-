@@ -175,13 +175,13 @@ function microsoftStore(w){
  draw();
 }
 window.addEventListener("sim-launch-app",e=>{const id=e.detail;if(typeof id==="string"){const target=document.querySelector('#pinnedApps [data-open="'+id+'"]');if(target)target.click();else document.querySelector('[data-open="'+id+'"]')?.click();}});
-window.ExtraApps.store=microsoftStore;
-window.ExtraApps.macdesk=macDesk;
 
 window.ExtraApps={
  gamehub:gameHub,
  devicemgr:deviceManager,
  resmon:resourceMonitor,
- explorer:explorerExtras
+ explorer:explorerExtras,
+ store:microsoftStore,
+ macdesk:macDesk
 };
 })();
