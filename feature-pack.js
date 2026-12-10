@@ -14,7 +14,7 @@ window.ExtraViews={
 function gameHub(w){
  const host=$("#gameStage",w);let game="ttt",board=[],turn="X",cards=[],open=[],pairs=[],locked=false,reactionTimer=null,reactionStart=0,reactionReady=false;
  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- const choose=name=>{game=name;qa("[data-game]",w).forEach(b=>b.classList.toggle("selected",b.dataset.game===game));if(game==="ttt")drawTtt();if(game==="memory")drawMemory();if(game==="reaction")drawReaction()};
+ const choose=name=>{if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null}reactionReady=false;game=name;qa("[data-game]",w).forEach(b=>b.classList.toggle("selected",b.dataset.game===game));if(game==="ttt")drawTtt();if(game==="memory")drawMemory();if(game==="reaction")drawReaction()};
  const qa=(s,r)=>Array.from((r||w).querySelectorAll(s));
  function drawTtt(){
   if(!board.length)board=Array(9).fill("");
@@ -37,7 +37,7 @@ function gameHub(w){
    if(!reactionReady){
     if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null;pad.classList.remove("waiting");pad.textContent="Try again";label.textContent="Too soon — wait for green.";return}
     pad.classList.remove("ready");pad.classList.add("waiting");pad.textContent="Wait…";label.textContent="Get ready";
-    reactionTimer=setTimeout(()=>{reactionReady=true;reactionStart=performance.now();pad.classList.remove("waiting");pad.classList.add("ready");pad.textContent="TAP NOW"},900+Math.random()*2200);
+    reactionTimer=setTimeout(()=>{reactionTimer=null;reactionReady=true;reactionStart=performance.now();pad.classList.remove("waiting");pad.classList.add("ready");pad.textContent="TAP NOW"},900+Math.random()*2200);
    }else{reactionReady=false;const ms=Math.round(performance.now()-reactionStart);pad.classList.remove("ready");pad.textContent="Play again";label.textContent="Your time: "+ms+" ms"}
   };
  }
@@ -80,7 +80,7 @@ function explorerExtras(w){
  toolbar.insertAdjacentElement("afterend",extras);
  let selected=-1;
  const path=()=>$("#pathLabel",w)?.textContent||"Home";
- const readFs=()=>{try{return JSON.parse(localStorage.getItem("w11:files")||"{}")}catch{return {}}};
+ const readFs=()=>{const fallback={Home:[{name:"Desktop",type:"folder"},{name:"Documents",type:"folder"},{name:"Downloads",type:"folder"},{name:"Pictures",type:"folder"},{name:"Welcome.txt",type:"file",text:"Welcome to your simulated desktop!"}],Desktop:[],Documents:[],Downloads:[],Pictures:[],Music:[],Videos:[],"This PC":[{name:"Local Disk (C:)",type:"drive"}],"Recycle Bin":[]};try{return JSON.parse(localStorage.getItem("w11:files")||JSON.stringify(fallback))}catch{return fallback}};
  const writeFs=fs=>{try{localStorage.setItem("w11:files",JSON.stringify(fs));return true}catch{toast("Browser storage is full; the file was not saved.");return false}};
  const draw=()=>{
   const fs=readFs(),items=fs[path()]||[];
