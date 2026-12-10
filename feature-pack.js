@@ -118,6 +118,66 @@ function explorerExtras(w){
  };
 }
 
+
+/* Microsoft Store and a separate macOS-inspired desktop environment.
+   Both are browser simulations; neither installs native OS software. */
+const storeCatalog=[
+ {id:"browser",name:"Browser",publisher:"Windows Shell",icon:"🌐",category:"Productivity",description:"Browse the web using the built-in browser window."},
+ {id:"notepad",name:"Notepad",publisher:"Windows Shell",icon:"📝",category:"Productivity",description:"Write and save text in this browser."},
+ {id:"paint",name:"Paint",publisher:"Windows Shell",icon:"🎨",category:"Creativity",description:"Create simple drawings and export PNG images."},
+ {id:"photos",name:"Photos",publisher:"Windows Shell",icon:"🖼️",category:"Creativity",description:"Preview image files selected from your device."},
+ {id:"gamehub",name:"Game Hub",publisher:"Windows Shell",icon:"🎮",category:"Games",description:"Play small games built into this desktop."},
+ {id:"macdesk",name:"Mac Emulator",publisher:"Experimental",icon:"🍎",category:"Other",description:"Explore a separate macOS-inspired desktop simulation."},
+ {id:"calculator",name:"Calculator",publisher:"Windows Shell",icon:"🧮",category:"Utilities",description:"A calculator that runs locally in this page."},
+ {id:"media",name:"Media Player",publisher:"Windows Shell",icon:"🎵",category:"Entertainment",description:"Play a supported audio file from your device."}
+];
+window.ExtraViews.store=()=>'<div class="simple-app ms-store"><header class="ms-store-header"><div><span class="ms-store-mark">▦</span><div><h2>Microsoft Store</h2><p>Apps and experiences for this Windows-style desktop</p></div></div><input id="msStoreSearch" type="search" placeholder="Search apps"></header><nav class="ms-store-cats"><button class="selected" data-store-cat="All">Home</button><button data-store-cat="Productivity">Productivity</button><button data-store-cat="Creativity">Creativity</button><button data-store-cat="Games">Games</button><button data-store-cat="Utilities">Utilities</button><button data-store-cat="Other">Other</button></nav><section class="ms-store-feature"><div><small>FEATURED EXPERIENCE</small><h3>Try another desktop</h3><p>Explore the Mac Emulator, a separate macOS-inspired environment running inside this page.</p><button data-store-open="macdesk">Open Mac Emulator</button></div><span>🍎</span></section><div class="ms-store-section"><h3 id="msStoreHeading">Popular apps</h3><div id="msStoreGrid" class="ms-store-grid"></div></div><p class="ms-store-disclaimer">This is a local Microsoft Store-style catalog. “Get” adds a simulator app to this catalog; it does not download or install native Windows software.</p></div>';
+window.ExtraViews.macdesk=()=>'<div class="mac-sim"><div class="mac-menubar"><span class="mac-apple">●</span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span><time id="macMenuClock"></time></div><div class="mac-desktop-area"><div class="mac-desktop-icons"><button data-mac-app="finder"><span>📁</span>Macintosh HD</button><button data-mac-app="settings"><span>⚙️</span>System Settings</button></div><div class="mac-window-host" id="macWindowHost"><section class="mac-welcome"><div class="mac-welcome-mark"></div><h2>Welcome to macOS-style desktop</h2><p>This is an independent desktop simulation inside the Windows project.</p><p>Choose an app from the Dock to get started.</p><span class="mac-version-chip">Browser simulation · Not a booted copy of macOS</span></section></div><div class="mac-dock" aria-label="Mac app Dock"><button data-mac-app="finder"><span>📁</span><small>Finder</small></button><button data-mac-app="safari"><span>🧭</span><small>Safari</small></button><button data-mac-app="textedit"><span>📝</span><small>TextEdit</small></button><button data-mac-app="calendar"><span>📅</span><small>Calendar</small></button><button data-mac-app="settings"><span>⚙️</span><small>Settings</small></button><i></i><button data-mac-app="about"><span></span><small>About</small></button></div></div></div>';
+function macDesk(w){
+ const host=$("#macWindowHost",w),clock=$("#macMenuClock",w);
+ const filesKey="w11:macfiles";
+ const initial={Desktop:[{name:"Welcome.txt",kind:"text",content:"Welcome to the Mac Emulator simulation!"}],Documents:[],Downloads:[],Pictures:[]};
+ const readFiles=()=>{try{return JSON.parse(localStorage.getItem(filesKey)||"null")||initial}catch{return initial}};
+ const saveFiles=x=>{try{localStorage.setItem(filesKey,JSON.stringify(x));return true}catch{toast("Mac simulation storage is full.");return false}};
+ let folder="Desktop";
+ const tick=()=>{if(clock)clock.textContent=new Date().toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})};
+ tick();w._macClock=setInterval(tick,15000);
+ const shell=(title,body)=>{host.innerHTML='<section class="mac-app-window"><header><span class="mac-traffic"><i></i><i></i><i></i></span><b>'+esc(title)+'</b><button data-mac-home>⌂</button></header><div class="mac-app-content">'+body+'</div></section>'};
+ const home=()=>{host.innerHTML='<section class="mac-welcome"><div class="mac-welcome-mark"></div><h2>Welcome to macOS-style desktop</h2><p>Choose an app from the Dock to get started.</p><span class="mac-version-chip">Browser simulation · Not a booted copy of macOS</span></section>'};
+ function finder(){const fs=readFiles(),items=fs[folder]||[];shell("Finder",'<div class="mac-finder"><aside>'+["Desktop","Documents","Downloads","Pictures"].map(x=>'<button data-mac-folder="'+x+'" class="'+(folder===x?"active":"")+'">'+x+'</button>').join("")+'</aside><main><h3>'+folder+'</h3><div class="mac-file-grid">'+items.map((f,i)=>'<button data-mac-file="'+i+'"><span>'+(f.kind==="folder"?"📁":"📄")+'</span>'+esc(f.name)+'</button>').join("")+'</div><button class="mac-action" data-mac-new>＋ New text file</button><p class="mac-muted">Files are stored separately from Windows Explorer in this browser.</p></main></div>')}
+ function openApp(name){
+  if(name==="finder")return finder();
+  if(name==="safari"){shell("Safari",'<div class="mac-safari"><div class="mac-safari-bar"><span>←　→　↻</span><input value="Search or enter website name" aria-label="Safari address preview" readonly><span>＋</span></div><div class="mac-safari-welcome"><div>🧭</div><h2>Safari</h2><p>This is a visual browser preview. Use the Windows desktop Browser app for working web navigation.</p><button class="mac-action" data-mac-windows-browser>Open Windows Browser</button></div></div>');return}
+  if(name==="textedit"){shell("TextEdit",'<div class="mac-textedit"><div class="mac-textedit-toolbar"><button data-mac-save>Save to Documents</button><span id="macSaveStatus">New document</span></div><textarea id="macTextArea" placeholder="Start typing…"></textarea></div>');return}
+  if(name==="calendar"){const d=new Date();shell("Calendar",'<div class="mac-calendar"><h2>'+d.toLocaleDateString(undefined,{month:"long",year:"numeric"})+'</h2><p>Today</p><div class="mac-calendar-date">'+d.getDate()+'</div><p>'+d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+'</p><small>Calendar preview uses your device date.</small></div>');return}
+  if(name==="settings"){shell("System Settings",'<div class="mac-settings"><h3>System Settings</h3><p>Appearance</p><button data-mac-theme="light">Light appearance</button><button data-mac-theme="dark">Dark appearance</button><p>Desktop</p><label><input id="macShowIcons" type="checkbox" checked> Show desktop icons</label><p class="mac-muted">These settings affect only this simulated Mac desktop.</p></div>');return}
+  shell("About This Mac",'<div class="mac-about"><div></div><h2>Mac Emulator</h2><p>macOS-inspired desktop simulation</p><p>Version 1.0 · Browser environment</p><p>No Apple operating system files are included.</p></div>');
+ }
+ w.addEventListener("click",e=>{
+  const launch=e.target.closest("[data-mac-app]");if(launch){openApp(launch.dataset.macApp);return}
+  const f=e.target.closest("[data-mac-folder]");if(f){folder=f.dataset.macFolder;finder();return}
+  if(e.target.closest("[data-mac-home]")){home();return}
+  if(e.target.closest("[data-mac-new]")){const name=prompt("Name this text file:","New document.txt");if(!name?.trim())return;const fs=readFiles();fs[folder]||=[];fs[folder].push({name:name.trim(),kind:"text",content:""});if(saveFiles(fs))finder();return}
+  const file=e.target.closest("[data-mac-file]");if(file){const item=(readFiles()[folder]||[])[Number(file.dataset.macFile)];if(item)shell(item.name,'<textarea class="mac-file-editor" readonly>'+esc(item.content||"")+'</textarea>');return}
+  if(e.target.closest("[data-mac-save]")){const fs=readFiles();fs.Documents||=[];const name="TextEdit "+new Date().toLocaleString()+".txt";fs.Documents.push({name,kind:"text",content:$("#macTextArea",w)?.value||""});if(saveFiles(fs)){$("#macSaveStatus",w).textContent="Saved to Documents";}return}
+  if(e.target.closest("[data-mac-windows-browser]")){window.dispatchEvent(new CustomEvent("mac-open-windows-browser"));toast("Open the Browser app from the Windows desktop.");return}
+  const theme=e.target.closest("[data-mac-theme]");if(theme){const dark=theme.dataset.macTheme==="dark";w.classList.toggle("mac-dark",dark);return}
+  if(e.target.closest("#macShowIcons")){$(".mac-desktop-icons",w).hidden=!e.target.checked}
+ });
+}
+function microsoftStore(w){
+ const grid=$("#msStoreGrid",w),search=$("#msStoreSearch",w),heading=$("#msStoreHeading",w);
+ let category="All",query="";
+ const installed=()=>{try{return JSON.parse(localStorage.getItem("w11:store-installed")||"[]")}catch{return[]}};
+ const draw=()=>{const have=installed();const rows=storeCatalog.filter(a=>(category==="All"||a.category===category)&&(!query||(a.name+" "+a.description+" "+a.category).toLowerCase().includes(query)));heading.textContent=category==="All"?"Popular apps":category+" apps";grid.innerHTML=rows.map(a=>'<article class="ms-app-card"><div class="ms-app-icon">'+a.icon+'</div><div class="ms-app-info"><b>'+a.name+'</b><small>'+a.publisher+' · '+a.category+'</small><p>'+a.description+'</p></div><button data-store-action="'+a.id+'">'+(have.includes(a.id)?"Open":"Get")+'</button></article>').join("")||'<p class="mac-muted">No apps match that search.</p>'};
+ search.addEventListener("input",()=>{query=search.value.trim().toLowerCase();draw()});
+ w.addEventListener("click",e=>{const cat=e.target.closest("[data-store-cat]");if(cat){category=cat.dataset.storeCat;w.querySelectorAll("[data-store-cat]").forEach(b=>b.classList.toggle("selected",b===cat));draw();return}const open=e.target.closest("[data-store-open]");if(open){window.dispatchEvent(new CustomEvent("sim-launch-app",{detail:open.dataset.storeOpen}));return}const action=e.target.closest("[data-store-action]");if(action){const have=installed();if(have.includes(action.dataset.storeAction)){window.dispatchEvent(new CustomEvent("sim-launch-app",{detail:action.dataset.storeAction}));return}have.push(action.dataset.storeAction);localStorage.setItem("w11:store-installed",JSON.stringify(have));draw();toast("Added to your Microsoft Store library.");}});
+ draw();
+}
+window.addEventListener("sim-launch-app",e=>{const id=e.detail;if(typeof id==="string"){const target=document.querySelector('#pinnedApps [data-open="'+id+'"]');if(target)target.click();else document.querySelector('[data-open="'+id+'"]')?.click();}});
+window.ExtraApps.store=microsoftStore;
+window.ExtraApps.macdesk=macDesk;
+
 window.ExtraApps={
  gamehub:gameHub,
  devicemgr:deviceManager,
